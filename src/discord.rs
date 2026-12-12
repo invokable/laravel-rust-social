@@ -34,9 +34,9 @@ impl Driver for Discord {
 /// Maps Discord's `/users/@me` response onto a profile.
 fn profile(user: &Value) -> Profile {
     let id = user["id"].as_str().unwrap_or_default().to_owned();
-    let avatar = user["avatar"].as_str().map(|hash| {
-        format!("https://cdn.discordapp.com/avatars/{id}/{hash}.png")
-    });
+    let avatar = user["avatar"]
+        .as_str()
+        .map(|hash| format!("https://cdn.discordapp.com/avatars/{id}/{hash}.png"));
 
     Profile {
         id,
@@ -73,7 +73,9 @@ mod tests {
         assert_eq!(profile.nickname.as_deref(), Some("nelly"));
         assert_eq!(
             profile.avatar.as_deref(),
-            Some("https://cdn.discordapp.com/avatars/80351110224678912/8342729096ea3675442027381ff50dfe.png")
+            Some(
+                "https://cdn.discordapp.com/avatars/80351110224678912/8342729096ea3675442027381ff50dfe.png"
+            )
         );
         let email = profile.email.expect("email");
         assert_eq!(email.address, "nelly@example.com");

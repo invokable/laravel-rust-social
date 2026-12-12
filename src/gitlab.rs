@@ -56,10 +56,7 @@ mod tests {
             gitlab.authorize_url(),
             "https://gitlab.example.com/oauth/authorize"
         );
-        assert_eq!(
-            gitlab.token_url(),
-            "https://gitlab.example.com/oauth/token"
-        );
+        assert_eq!(gitlab.token_url(), "https://gitlab.example.com/oauth/token");
         assert_eq!(gitlab.scopes(), ["openid", "profile", "email"]);
     }
 }
