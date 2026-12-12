@@ -2,6 +2,18 @@
 name = "laravel-rust-social"
 version = "0.1.0"
 edition = "2024"
+description = "Additional social login providers (GitLab, Discord, LINE, ...) for Laravel for Rust."
+license = "MIT"
+repository = "https://github.com/invokable/laravel-rust-social"
+keywords = ["laravel", "oauth", "social-login", "authentication"]
+categories = ["authentication", "web-programming"]
+
+[features]
+default = ["gitlab", "discord", "line"]
+gitlab = []
+discord = ["dep:serde_json"]
+line = ["dep:serde_json"]
 
 [dependencies]
 laravel-rust = { version = "0.3.0", default-features = false }
+serde_json = { version = "1", optional = true }
