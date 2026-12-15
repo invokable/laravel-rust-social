@@ -10,6 +10,8 @@ the rest, so applications don't each write their own drivers.
 | Discord | `discord` | `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | |
 | LINE | `line` | `LINE_CLIENT_ID` / `LINE_CLIENT_SECRET` | Email needs the channel's email permission |
 
+Try the live demo at [laravel-rust-social.invokable.net](https://laravel-rust-social.invokable.net/) — GitLab, Discord, and LINE logins are all verified working.
+
 ## Installation
 
 ```shell
