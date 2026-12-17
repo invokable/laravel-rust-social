@@ -18,5 +18,5 @@ discord = ["dep:serde_json"]
 line = ["dep:serde_json"]
 
 [dependencies]
-laravel-rust = { version = "0.3.0", default-features = false }
+laravel-rust = { version = "0.4.0", default-features = false }
 serde_json = { version = "1", optional = true }
