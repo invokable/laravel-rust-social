@@ -2,7 +2,7 @@
 //!
 //! Laravel ships Google, GitHub, and Microsoft drivers. This package adds
 //! more providers in one crate; enable only the ones you use through Cargo
-//! features (`gitlab`, `discord`, `line`; all three are on by default).
+//! features (`gitlab`, `discord`, `line`, `amazon`; all are on by default).
 //!
 //! Register the service provider in `src/app.rs`, and the providers become
 //! available to the usual social login routes:
@@ -28,6 +28,8 @@
 //! registering its own driver under the same name in `with_services`,
 //! which runs after every package provider.
 
+#[cfg(feature = "amazon")]
+mod amazon;
 #[cfg(feature = "discord")]
 mod discord;
 #[cfg(feature = "gitlab")]
@@ -35,6 +37,8 @@ mod gitlab;
 #[cfg(feature = "line")]
 mod line;
 
+#[cfg(feature = "amazon")]
+pub use amazon::Amazon;
 #[cfg(feature = "discord")]
 pub use discord::Discord;
 #[cfg(feature = "gitlab")]
@@ -65,5 +69,8 @@ impl ServiceProvider for SocialServiceProvider {
 
         #[cfg(feature = "line")]
         app.social().extend("line", |_config| Line);
+
+        #[cfg(feature = "amazon")]
+        app.social().extend("amazon", |_config| Amazon);
     }
 }
