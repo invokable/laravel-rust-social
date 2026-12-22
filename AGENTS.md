@@ -5,8 +5,12 @@ Laravel for Rust 向けソーシャルログインプロバイダーを1つのcr
 ## まず読むもの
 
 - 公式ドキュメント: [laravel/rust-framework の docs/social-login.md](https://github.com/laravel/rust-framework/blob/0.x/docs/social-login.md)（`0.x` ブランチ）。ドライバーの仕組み、ルート、資格情報の読み方、動的なクライアント資格情報などはここが正です。
-- 既存コード: `src/lib.rs`（登録）と `src/gitlab.rs` / `src/discord.rs` / `src/line.rs`（ドライバー）。GitLab・Discord・LINE は実機でログイン確認済みなので、構成の参考にしてよいです。
+- 既存コード: `src/lib.rs`（登録）と `src/gitlab.rs` / `src/discord.rs` / `src/line.rs` / `src/amazon.rs`（ドライバー）。GitLab・Discord・LINE は実機でログイン確認済みなので、構成の参考にしてよいです。Amazon は実装済みですが実機確認は未実施です。
 - 追加するプロバイダー側の仕様は、そのプロバイダーの公式ドキュメントで最新情報を確認してください。参照実装として渡される古いPHP版は、現在も動作するか不明な場合があります（issueに明記がある場合はそちらに従う）。
+
+## 進め方（Rust先行）
+
+- 新しいプロバイダーはRust版が先行し、公式ドキュメントで最新仕様を確認して、仕様上の判断（エンドポイント、スコープ、プロフィール項目の対応、環境変数名、ホスト／ドメインの扱い）と根拠にした公式ドキュメントのURLをPR本文に残す。Go版（invokable/laravel-go-social）はその判断に追随する。
 
 ## 構成
 
