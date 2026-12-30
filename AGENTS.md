@@ -4,7 +4,8 @@ Laravel for Rust 向けソーシャルログインプロバイダーを1つのcr
 
 ## まず読むもの
 
-- 公式ドキュメント: [laravel/rust-framework の docs/social-login.md](https://github.com/laravel/rust-framework/blob/0.x/docs/social-login.md)（`0.x` ブランチ）。ドライバーの仕組み、ルート、資格情報の読み方、動的なクライアント資格情報などはここが正です。
+- スキル: [.agents/skills/developing-laravel-rust-packages/SKILL.md](.agents/skills/developing-laravel-rust-packages/SKILL.md)。フレームワークAPIを使う前に必ず読み、案内に従って同梱ドキュメント（依存バージョンと一致する公式ガイド一式）を探すこと。依存パッケージのソースコードを直接読むのは、ドキュメントで確認できない場合の最後の手段とする。
+- 主に読むガイド: 同梱ドキュメントの `social-login.md`（あわせて `packages.md`、`http-client.md`、`configuration.md`、`testing.md`）。ドライバーの仕組み、ルート、資格情報の読み方、動的なクライアント資格情報はここが正。日本語版は https://kawax.biz/jp/rust/social-login 。食い違ったら同梱版が正。
 - 既存コード: `src/lib.rs`（登録）と `src/gitlab.rs` / `src/discord.rs` / `src/line.rs` / `src/amazon.rs`（ドライバー）。GitLab・Discord・LINE は実機でログイン確認済みなので、構成の参考にしてよいです。Amazon は実装済みですが実機確認は未実施です。
 - 追加するプロバイダー側の仕様は、そのプロバイダーの公式ドキュメントで最新情報を確認してください。参照実装として渡される古いPHP版は、現在も動作するか不明な場合があります（issueに明記がある場合はそちらに従う）。
 
